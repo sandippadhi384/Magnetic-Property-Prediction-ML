@@ -1,4 +1,5 @@
 # Machine Learning for Magnetic Property Prediction
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25099314.svg)](https://doi.org/10.5281/zenodo.25099314)
 
 This repository contains Python codes for the prediction of Curie temperature ($T\_C$), Néel temperature ($T\_N$), and ferromagnetic (FM) or antiferromagnetic (AFM) ordering from chemical compositions.
 
@@ -6,13 +7,27 @@ The workflow combines composition-based descriptors, model-based statistical fea
 
 ## Requirements
 
+Clone the GitHub repository:
+
+```bash
+git clone https://github.com/sandippadhi384/Magnetic-Property-Prediction-ML.git
+cd Magnetic-Property-Prediction-ML
+```
+
 Install the required Python packages:
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-The notebooks can be run using Jupyter or Google Colab. Use the package versions compatible with the saved models; see `requirements.txt`. Restart the notebook kernel after installing packages.
+The notebooks can be run using Jupyter or Google Colab. For execution in Google Colab, clone the repository into the runtime and set the working directory to the repository root before importing the Python modules.
+
+Use the package versions compatible with the saved models, as specified in `requirements.txt`. Restart the notebook kernel after installing packages if required.
+
+
+## Datasets and Trained Models
+
+The extracted feature datasets and pretrained machine learning models are available in the [GitHub Releases](https://github.com/sandippadhi384/Magnetic-Property-Prediction-ML/releases) section.
 
 ## Datasets and Trained Models
 
@@ -21,7 +36,7 @@ The extracted feature datasets and pretrained machine learning models are availa
 ### Extracted Features
 
 - `Original_features.zip`: Composition-based descriptors before MBSFS.
-- `MBSFS_features.zip`: Optimized descriptors after MBSFS.
+- `MBSFS_features.zip`: Selected descriptors after MBSFS.
 
 ### Trained Models
 
@@ -29,9 +44,23 @@ The extracted feature datasets and pretrained machine learning models are availa
 - `neel_regressor.joblib`: Néel temperature prediction.
 - `magnetic_state_classifier.joblib`: FM–AFM classification.
 
-Download the datasets and trained models, extract the ZIP files, and specify the corresponding file paths in the notebooks.
+The datasets and trained models are distributed as release assets rather than being stored directly in the source-code repository.
 
-For direct prediction of magnetic properties from chemical compositions, run `Predict_Magnetic_Properties.ipynb` using the pretrained models.
+After downloading the files, extract the datasets and organize them locally as follows:
+
+```
+Magnetic-Property-Prediction-ML/
+├── Extracted_features/
+│   ├── Original_features/
+│   └── MBSFS_features/
+└── Training global models/
+    ├── curie_regressor.joblib
+    ├── neel_regressor.joblib
+    └── magnetic_state_classifier.joblib
+```
+
+Set the corresponding file paths in the notebooks before execution. Only the three pretrained models are required for direct global prediction; the extracted feature datasets are required for model training and dataset-based analyses.
+
 
 ## Prediction of Magnetic Properties
 
@@ -52,13 +81,13 @@ TASK = 'auto'
 |`both`|Both conditional temperatures and magnetic ordering|
 |`auto`|Predicted magnetic ordering and corresponding transition temperature (K)|
 
-The three fitted models must be placed in `Training global models/`:
+Download the three fitted models from GitHub Releases and place them in the local Training global models/ directory:
 
 * `curie\_regressor.joblib`
 * `neel\_regressor.joblib`
 * `magnetic\_state\_classifier.joblib`
 
-Obtain the compatible model files from the associated author-provided release. Only load trusted joblib files. Predictions are saved in `Prediction\_results/Predicted\_Magnetic\_Properties.csv`.
+Only load trusted joblib files. Predictions are saved in `Prediction\_results/Predicted\_Magnetic\_Properties.csv`.
 
 The classifier distinguishes FM from AFM within the scope of the training data; it does not determine whether an arbitrary composition is magnetic. Temperature predictions are composition-based and may not capture structural or processing effects.
 
@@ -89,7 +118,8 @@ The classifier distinguishes FM from AFM within the scope of the training data; 
 
 ## Datasets
 
-The full-feature and MBSFS-selected datasets are stored separately under `Extracted\_features/`. Obtain the required data files from the associated author-provided release before running the training notebooks.
+The full-feature and MBSFS-selected datasets are available through [GitHub Releases](https://github.com/sandippadhi384/Magnetic-Property-Prediction-ML/releases). Download and extract the corresponding ZIP files into the local `Extracted_features/Original_features/` and `Extracted_features/MBSFS_features/` directories before running the relevant notebooks.
+
 
 |Dataset|Full-feature input filename|
 |-|-|
@@ -114,7 +144,7 @@ The training notebooks save the fitted models, cross-validation results, selecte
 
 Run `PCA\_KMeans\_Clustering.ipynb` before `Cluster\_Specific\_Regression.ipynb`. Both use the same `Cluster\_MBSFS\_CV\_results/` directory and the same fitted clustering objects. Cluster-specific models are generated by the training notebooks and are not required for global predictions.
 
-For cluster-dependent SHAP or validation, set `CLUSTER\_DIR` to that results directory. The MBSFS-selected PKL files can be copied into `Extracted\_features/MBSFS\_features/` for convenient distribution.
+For cluster-dependent SHAP or validation, set `CLUSTER\_DIR` to that results directory. The MBSFS-selected PKL files generated during model training can be saved separately in Extracted_features/MBSFS_features/ for subsequent analyses.
 
 ### Example Data
 
@@ -123,5 +153,14 @@ For cluster-dependent SHAP or validation, set `CLUSTER\_DIR` to that results dir
 
 
 The notebooks generate the numerical results and individual analysis plots; the exact manuscript layouts may require additional plotting. Reproduction of reported metrics requires the corresponding data, trained models, settings, and software environment.
+
+## Citation
+
+If you use the codes, datasets, or trained models provided in this repository, please cite the following research software archive:
+
+S. K. Padhi, S. K. Sahu, R. R. Mohapatra, and P. Padhan, *An Interpretable Machine-Learning Framework for Predicting Magnetic Transition Temperature and Magnetic Ordering in Chemically Diverse Materials: Codes, Datasets and Trained Models*, Version 1.0.0, Zenodo (2026).
+
+DOI: [10.5281/zenodo.25099314](https://doi.org/10.5281/zenodo.25099314)
+
 
 
