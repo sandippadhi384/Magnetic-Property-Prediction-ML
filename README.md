@@ -2,8 +2,6 @@
 
 This repository contains Python codes for the prediction of Curie temperature ($T\_C$), Néel temperature ($T\_N$), and ferromagnetic (FM) or antiferromagnetic (AFM) ordering from chemical compositions.
 
-The codes accompany the manuscript by S. K. Padhi, S. K. Sahu, R. R. Mohapatra, and P. Padhan, *An Interpretable Machine-Learning Framework for Predicting Magnetic Transition Temperature and Magnetic Ordering in Chemically Diverse Materials*, submitted to *Physical Chemistry Chemical Physics*.
-
 The workflow combines composition-based descriptors, model-based statistical feature selection (MBSFS), Extra Trees, PCA–K-means clustering, and SHAP analysis.
 
 ## Requirements
@@ -15,6 +13,25 @@ python -m pip install -r requirements.txt
 ```
 
 The notebooks can be run using Jupyter or Google Colab. Use the package versions compatible with the saved models; see `requirements.txt`. Restart the notebook kernel after installing packages.
+
+## Datasets and Trained Models
+
+The extracted feature datasets and pretrained machine learning models are available in the [GitHub Releases](https://github.com/sandippadhi384/Magnetic-Property-Prediction-ML/releases) section.
+
+### Extracted Features
+
+- `Original_features.zip`: Composition-based descriptors before MBSFS.
+- `MBSFS_features.zip`: Optimized descriptors after MBSFS.
+
+### Trained Models
+
+- `curie_regressor.joblib`: Curie temperature prediction.
+- `neel_regressor.joblib`: Néel temperature prediction.
+- `magnetic_state_classifier.joblib`: FM–AFM classification.
+
+Download the datasets and trained models, extract the ZIP files, and specify the corresponding file paths in the notebooks.
+
+For direct prediction of magnetic properties from chemical compositions, run `Predict_Magnetic_Properties.ipynb` using the pretrained models.
 
 ## Prediction of Magnetic Properties
 
@@ -104,21 +121,7 @@ For cluster-dependent SHAP or validation, set `CLUSTER\_DIR` to that results dir
 * [Validation.csv](Example_Data/Validation.csv): chemical compositions and experimental Curie temperatures for the literature comparison.
 * [Doping\_Validation\_Template.csv](Example_Data/Doping_Validation_Template.csv): input format for experimental doping concentration, transition temperature, and magnetic ordering. Populate it with verified experimental data before use.
 
-## Manuscript Analyses
-
-|Analysis|Corresponding code|
-|-|-|
-|Table 1; Figures 2–3|`TC\_Regression.ipynb`, `TN\_Regression.ipynb`, `SHAP\_Analysis.ipynb`|
-|Figure 4|`PCA\_KMeans\_Clustering.ipynb`|
-|Table 2; Table S3; Figure S4|`Cluster\_Specific\_Regression.ipynb`|
-|Figures 5–7|`SHAP\_Analysis.ipynb` (select cluster, descriptors, or compound)|
-|Table 3|`External\_Validation.ipynb`|
-|Table 4; Figure 8|`FM\_AFM\_Classification.ipynb`, `SHAP\_Analysis.ipynb`|
-|Figures S5–S6|`External\_Validation.ipynb` with experimental doping-series data|
 
 The notebooks generate the numerical results and individual analysis plots; the exact manuscript layouts may require additional plotting. Reproduction of reported metrics requires the corresponding data, trained models, settings, and software environment.
 
-## Citation
-
-Please cite the accompanying manuscript when using these codes. See [CITATION.cff](CITATION.cff) for citation information.
 
