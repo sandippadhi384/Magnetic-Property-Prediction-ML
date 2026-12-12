@@ -25,12 +25,6 @@ The notebooks can be run using Jupyter or Google Colab. For execution in Google 
 Use the package versions compatible with the saved models, as specified in `requirements.txt`. Restart the notebook kernel after installing packages if required.
 
 
-## Datasets and Trained Models
-
-The extracted feature datasets and pretrained machine learning models are available in the [GitHub Releases](https://github.com/sandippadhi384/Magnetic-Property-Prediction-ML/releases) section.
-
-## Datasets and Trained Models
-
 The extracted feature datasets and pretrained machine learning models are available in the [GitHub Releases](https://github.com/sandippadhi384/Magnetic-Property-Prediction-ML/releases) section.
 
 ### Extracted Features
@@ -69,7 +63,7 @@ Run [Predict\_Magnetic\_Properties.ipynb](Predict_Magnetic_Properties.ipynb) to 
 **Input:** Chemical formulas, for example:
 
 ```python
-formulas = \['Fe0.8Cu0.2Cr2S4', 'La0.7Sr0.3MnO3']
+formulas = ['Fe0.8Cu0.2Cr2S4', 'La0.7Sr0.3MnO3']
 TASK = 'auto'
 ```
 
@@ -123,9 +117,9 @@ The full-feature and MBSFS-selected datasets are available through [GitHub Relea
 
 |Dataset|Full-feature input filename|
 |-|-|
-|Curie temperature|`TC\_dataset.pkl`|
-|Néel temperature|`TN\_dataset.pkl`|
-|FM–AFM classification|`Classification\_dataset.pkl`|
+|Curie temperature|`TC_dataset.pkl`|
+|Néel temperature|`TN_dataset.pkl`|
+|FM–AFM classification|`Classification_dataset.pkl`|
 
 Place these files in `Extracted\_features/Original\_features/`. To regenerate the descriptors from curated CSV files, use `Data\_Preparation.ipynb` and set its `DATA\_DIR` to the directory containing those files. Copy the resulting PKL files to `Original\_features/`.
 
