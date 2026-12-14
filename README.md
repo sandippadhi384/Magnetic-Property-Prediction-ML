@@ -144,6 +144,7 @@ For cluster-dependent SHAP or validation, set `CLUSTER\_DIR` to that results dir
 
 * [Validation.csv](Example_Data/Validation.csv): chemical compositions and experimental Curie temperatures for the literature comparison.
 * [Doping\_Validation\_Template.csv](Example_Data/Doping_Validation_Template.csv): input format for experimental doping concentration, transition temperature, and magnetic ordering. Populate it with verified experimental data before use.
+* [Global_TC_Validation_Predictions.csv](Example_Data/Global_TC_Validation_Predictions.csv): Experimental and predicted Curie temperatures for 49 literature-derived magnetic compositions using global Extra Trees regression models trained with full and MBSFS-selected descriptor sets. The dataset is provided to facilitate comparison of predictive performance with and without descriptor optimisation.
 
 
 The notebooks generate the numerical results and individual analysis plots; the exact manuscript layouts may require additional plotting. Reproduction of reported metrics requires the corresponding data, trained models, settings, and software environment.
