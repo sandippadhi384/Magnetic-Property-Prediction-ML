@@ -151,9 +151,9 @@ The notebooks generate the numerical results and individual analysis plots; the 
 
 ## Citation
 
-If you use the codes, datasets, or trained models provided in this repository, please cite the following research software archive:
+If you use the codes, datasets, or pretrained models provided in this repository in your research, please cite the following associated research software and data archive:
 
-S. K. Padhi, S. K. Sahu, R. R. Mohapatra, and P. Padhan, *An Interpretable Machine-Learning Framework for Predicting Magnetic Transition Temperature and Magnetic Ordering in Chemically Diverse Materials: Codes, Datasets and Trained Models*, Version 1.0.0, Zenodo (2026).
+S. K. Padhi, S. K. Sahu, R. R. Mohapatra, and P. Padhan, An Interpretable Machine-Learning Framework for Predicting Magnetic Transition Temperature and Magnetic Ordering in Chemically Diverse Materials: Codes, Datasets and Trained Models, Zenodo (2026).
 
 DOI: [10.5281/zenodo.25099314](https://doi.org/10.5281/zenodo.25099314)
 
