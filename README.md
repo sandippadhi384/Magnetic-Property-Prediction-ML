@@ -1,5 +1,14 @@
 # Machine Learning for Magnetic Property Prediction
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25099314.svg)](https://doi.org/10.5281/zenodo.25099314)
+## Online Magnetic Property Prediction
+
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://magnetic-property-predictor.streamlit.app)
+
+A publicly accessible web-based machine-learning interface is available for predicting Curie temperature, Néel temperature, and ferromagnetic/antiferromagnetic (FM–AFM) ordering directly from chemical compositions.
+
+**Access the prediction tool:** https://magnetic-property-predictor.streamlit.app
+
+The interface incorporates three pretrained global Extra Trees models using MBSFS-selected composition-based descriptors.
 
 This repository contains Python codes for the prediction of Curie temperature ($T\_C$), Néel temperature ($T\_N$), and ferromagnetic (FM) or antiferromagnetic (AFM) ordering from chemical compositions.
 
